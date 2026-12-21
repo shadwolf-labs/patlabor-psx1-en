@@ -192,3 +192,13 @@ Next: same jump method for later stages (other banners/cards, COMPLETE/SUBDUED/S
 - test_t18 + 4x CD speed in DuckStation from power-on: opening movie subtitles, title credit, disclaimer, laptop,
   scene 317, EPISODE 0, scene 318, stage 0 card and voice subtitles - all fine.
 - First release build (= t18, md5 c77e2031...) superseded by the card fix; to rebuild after the check of j23.
+- test_t19 (= release 1.0 disc): j23 (t19 + jump to scene 340) shows "SHINOHARA AV-98 / INGRAM" in stage 10 and
+  the new stage-10 subtitles ("Unit 1 is running wild under the virus's control!", "If we don't stop it fast, SV2
+  will be torn apart!"); DuckStation boot of t19: opening subtitles + title credit.
+- RELEASE PREP DONE (nothing pushed): work/release/ holds the patch (both file names, 4.0 MB), checksums.txt and
+  check.bin (= test_t19). Patched disc CRC32 D5A6E59F, MD5 7f1fe648c905e7bbc521b4e781778ee9. README filled in,
+  7 screenshots in screenshots/. tools/jaref.py split done (Japanese reference in work/jaref; run
+  `jaref.py merge` before more translation work). Local git repo, first commit a7895a9 (user/email per CLAUDE.md).
+- Test discs now: test_t19 (release), test_t11s (voice clip labels), test_mt4 (staff roll at power-on).
+- Next (user): quick review of test_t19, then say "release": add the GitHub remote, push, create release v1.0
+  with the .xdelta attached.
