@@ -21,8 +21,8 @@ Bandai Visual / Production I.G, 2000, SLPS-02239) for the Sony PlayStation, by *
 ## Translated
 
 - All story dialogue: every scene between the missions, with the speakers' name plates
-- English subtitles for the voices during the missions: the briefings, the radio talk and the fights (the
-  original game shows no text for these); songs are not subtitled
+- English subtitles for every voice the original game shows no text for: the battle heard over the laptop
+  at the start, and the briefings, radio talk and fights in the missions; songs are not subtitled
 - The opening movie's narration, as English subtitles
 - The episode title cards, the newspapers and the assignment letter
 - The mission pictures: the briefing cards (target Labor makers and the place names), the MISSION START /
@@ -57,7 +57,7 @@ After patching:
 
 | File | Size | CRC32 | MD5 | SHA-1 |
 |---|---|---|---|---|
-| `.bin` (English 1.0) | 545,548,752 | D5A6E59F | 7f1fe648c905e7bbc521b4e781778ee9 | 3f355400f28aa8589846657249d66a24af77eb25 |
+| `.bin` (English 1.0) | 545,548,752 | D04B4B53 | 25b0e114822951b3310a2573be41473d | 0699faecb6287f3b8739211a6d6d8d74792df2e5 |
 
 The patched game is meant to run on a real PlayStation; it was tested in PCSX-Redux and DuckStation.
 

@@ -121,7 +121,8 @@ Visual / Production I.G (boot card and title).
   (state block 0x8005AD2C: +4/+16 tables, +8/+20 counts, +0x1C LBA, +0x20 length, +0x28 index). Seek+play =
   0x80018750(lba) (CdIntToPos 0x80037548, commands queued, sent by 0x80034F68 -> 0x80035078 -> 0x80039294).
   In stage 0: Setfilter(1, 7), Setloc 28:30:04 = STG_BTL clip, ReadS; music table = st+4, BTL table = st+16.
-- Script messages 0x26(portrait, voice, text): voice = clip id. Scripts -> tables: 317 -> 229 (STG_OP), 318/319
+- Script messages 0x26(portrait, voice, text): voice = clip id. A message whose text is only {5:0} is VOICE-ONLY (no text box): 317:0-7
+  (battle prologue over the laptop, 229_006 ... 229_022) and 332:32 (a grunt). voiceclips.py skips them in used_by. Scripts -> tables: 317 -> 229 (STG_OP), 318/319
   -> 230, 320/321 -> 231 ... 339/340 -> 240 (two scripts per stage file). Ids with bit 15 use the other table
   (to identify). 883 clips are used by messages; the rest (incl. all 194 STG_BTL clips) play in stages without
   text -> voice subtitles. work/voice_clips.tsv lists all; work/audio/clips/T_III.wav cut exactly.

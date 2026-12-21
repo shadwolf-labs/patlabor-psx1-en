@@ -78,6 +78,8 @@ def used_by():
         for k, c in enumerate(sc.calls):
             if not c or s not in SCRIPT_TABLE:
                 continue
+            if not any(b >= 0x80 for b in sc.msgs[k]):   # voice-only message (text {5:0}): no text box
+                continue
             v = c[1]
             key = (SCRIPT_TABLE[s], v) if v < 0x8000 else ('hi', v & 0x7FFF, SCRIPT_TABLE[s])
             use.setdefault(key, []).append('%d:%d' % (s, k))

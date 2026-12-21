@@ -67,3 +67,8 @@ Decisions made while working unattended, each with how to reverse it. Decisions 
 ## Last-stage card copies (2026-12-21, unattended)
 - Type-2 entries 445 and 454 (short copies of cards 328/368 and 428 used in the final stage) get the same English
   maker line as their cards (pics.py CARD_COPIES). Reverse: empty CARD_COPIES.
+
+## 2026-12-21 Laptop battle prologue subtitles (229_006 ... 229_022)
+- お客さん (soldier slang for enemy contacts) kept as "company" ("Company at ten o'clock!", "Hey, that's way too
+  much company!"); ATMランチャー as "Anti-tank launcher". 237_067 (a grunt) left without a subtitle, like other shouts.
+- Reverse: edit or delete the rows in script/voices/229.tsv / 237.tsv and rebuild.

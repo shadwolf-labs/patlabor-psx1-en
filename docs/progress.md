@@ -202,3 +202,20 @@ Next: same jump method for later stages (other banners/cards, COMPLETE/SUBDUED/S
 - Test discs now: test_t19 (release), test_t11s (voice clip labels), test_mt4 (staff roll at power-on).
 - Next (user): quick review of test_t19, then say "release": add the GitHub remote, push, create release v1.0
   with the .xdelta attached.
+
+## 2026-12-21 User review: unsubtitled voices over the laptop
+- USER FOUND: right after New Game, the laptop screen plays a voiced battle prologue (soldiers in a tank, leading
+  into the anime movie) with no subtitles. Cause: scene 317's messages 0-7 are voice-only (text {5:0}, empty), and
+  voiceclips.py counted every script message as "has a text box", so their clips (229_006, 017, 009, 012, 015,
+  013, 011, 022) were never given subtitles. A search of all scripts for voiced messages with empty text found
+  only one more: 332:32 (237_067, a grunt "うっ!" -> no subtitle, "-").
+- Four Whisper models (large-v2, large-v3, anime, kotoba; work/asr/laptop_*) agree on all 8 lines; subtitles added
+  to script/voices/229.tsv. test_t20: all 8 shown on the laptop in Redux (captures/laps20, black box, readable).
+- Also checked on t20 (never opened before): Data Base (Labor Data / Scrap Book, "No Data" until unlocked),
+  Option (+ its LOAD screen, the game's own English), Special (Movie 1 = live-action promo, music only). No
+  Japanese text in any program file besides the memory-card messages (done); the Data Base pages are pictures
+  covered by the picture survey.
+- Not done: DuckStation check of the laptop subtitles (same drawing hook as the stages, already checked there;
+  the user had DuckStation open on t19).
+- Release rebuilt from t20: CRC32 D04B4B53, MD5 25b0e114822951b3310a2573be41473d; README checksums updated.
+- Next (user): review test_t20, then say "release".
