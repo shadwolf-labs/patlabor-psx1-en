@@ -1,0 +1,48 @@
+# Staff roll (ROLL_S) English captions. block = credit block number (work/roll/items*.png, tools/moviesubs.py
+# roll_items), lines = which Japanese lines the box covers (1-based, "a-b"; empty = the whole block),
+# english = lines separated by |. Blocks that are already English (CAST, STAFF, logos, copyright) have no row.
+# Uncertain readings (no furigana in the game): marked ? in docs/progress.md.
+block	lines	english
+0		Original Story|HEADGEAR
+1	1-1	Game Concept & Original Plan
+2		CAST|Noa Izumi - Miina Tominaga|Asuma Shinohara - Toshio Furukawa|Kiichi Goto - Ryunosuke Obayashi|Isao Ohta - Michihiro Ikemizu|Takeo Kumagami - Keiko Yokozawa|Shigeo Shiba - Shigeru Chiba|Detective Matsui - Tomomichi Nishimura
+3		Naoki Tatsuta   Kotaro Yoshida|Yuji Ueda   Toshihide Tsuchiya|Hiroki Takahashi   Naoko Miura
+4		Midori Soratani - Kyoko Tsuruno
+5		Krishna Amarnath - Norio Wakamoto
+7		Director|Script, Direction, Storyboards|Ryo Higaki
+8		Game Design|Naoki Dewa|Taiichi Kagami
+9		Main Program|Taiichi Kagami
+10		Sub Program|Yuta Akagami|Ryo Higaki
+11		Script|Tatsuhiro Ageishi|Ryo Higaki
+12		Stage Modeling|Yoshifumi Nakayama|Naoki Dewa|Kazunori Suga|Chiori Sato
+13		Labor Modeling & Motion|Shigeki Kanetaka|Kazunori Suga
+14		Graphic Design|Naoki Dewa
+15		Newspaper Design|Junichi Fujisaku
+16		Sound Effects|Shunichi Shigematsu
+17		Character Design|Akemi Takada|Naoki Dewa
+18		Mechanical Design|Yutaka Izubuchi
+19		Animation Director|Kazuchika Kise
+20		Art Director|Hiromasa Ogura
+21		Layout & Key Animation|Atsushi Takeuchi
+22		In-Between Animation|Chieko Ichimanda
+23		Color Design|Nobuko Mizuta
+24		Ink & Paint|Production I.G|Yoko Watanabe|Sayo Motegi|Rie Asano|Mitsuko Ito|Takayoshi Ishikawa|Nagisa Abe|Mariko Shimokawa|Miharu Takahashi
+25		Photography & Visual Effects|Natsuko Mori
+26		2D Works|Tsukasa Kakisakai
+27		Ending Theme & Music Conversion|Shunichi Shigematsu
+28		Music|Arata Iwashina
+29		Sound Production|Omnibus Promotion
+30		Sound Director|Toshiki Kameyama
+31		Audio Effects|Michihiro Ito|Sound Link
+32		Recording|Makoto Uchida
+33		Recording Studio|OP Requiem Studio
+34		Production Manager|Ryuji Mitsumoto
+35		Production Assistant|Arata Iwashina
+36		Debugging|Studio Stat Ltd.|Takeshi Hamagami|Kunihisa Sato|Eri Isami|Hiromitsu Hirasawa|Kazuhiro Chiba|Junko Imaizumi|Toshikatsu Kobayashi|Minoru Suzuki|Shinichi Nakae
+37		Special Thanks|Tokyo Marui Co., Ltd.
+38		Bonus Video|"PATLABOR THE LIVE ACTION MOVIE"|Director: Mamoru Oshii
+39		Production Supervisor|Mitsuhiro Togo
+40		Producers|Atsushi Sugita (Bandai Visual)|Hisanori Kunisaki (Bandai Visual)
+41		Executive Producers|Shigeru Watanabe (Bandai Visual)|Mitsuhisa Ishikawa (Production I.G)
+42	1-1	Animation & Game Production
+43		Produced by|Bandai Visual Co., Ltd.|Production I.G, Inc.
