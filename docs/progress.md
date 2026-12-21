@@ -177,7 +177,7 @@ Next: same jump method for later stages (other banners/cards, COMPLETE/SUBDUED/S
   "SECURED PASSED" drawn cleanly in the stamp style; results screen with COLLATERAL DAMAGE again OK.
 - On j15-j17 the route's laptop keys landed differently (load timing differs per build) and the game skipped to
   the stage: route317.lua now takes YM_LS (shift in seconds for the laptop keys); reruns in work/rerun.sh.
-- Assignment letter 656: checked in the built data (captures/picprev/656.png, "ORDER / You are hereby assigned
+- Assignment letter 656: checked in the built data ("ORDER / You are hereby assigned
   to Division 2 ..."); its place in the game not found on the paths run (not in scene 327's path; not before 317).
 - test_t18 = everything incl. the 339/240 voice fix; test_j22 = t18 + jump to scene 339 (to confirm no doubles).
 - Reruns with YM_LS=4: scene 326 (EPISODE 4 "Downtown Rhapsody") + stage 4 briefing; scene 330 (EPISODE 6
@@ -219,3 +219,12 @@ Next: same jump method for later stages (other banners/cards, COMPLETE/SUBDUED/S
   the user had DuckStation open on t19).
 - Release rebuilt from t20: CRC32 D04B4B53, MD5 25b0e114822951b3310a2573be41473d; README checksums updated.
 - Next (user): review test_t20, then say "release".
+
+## 2026-12-21 RELEASED v1.0
+- User reviewed test_t20 ("looks great") and said release. Pushed to github.com/shadwolf-labs/patlabor-psx1-en
+  (branch main); release v1.0 with Mobile.Police.Patlabor.-.Game.Edition.Japan.English.1.0.xdelta (downloaded
+  back: same MD5 4c52060d... as ours).
+- Kept: release_1.0/ = patched .bin/.cue (MD5 25b0e114...), both patch names, checksums.txt (not in git).
+- Deleted (user's go-ahead): test_mt4, test_t11s, test_t19, test_t20, captures/ (DuckStation settings backup moved
+  to work/ds_settings_backup.ini), old voice_clips copies. work/ (extracted disc, audio, Whisper output) kept for
+  rebuilding.
