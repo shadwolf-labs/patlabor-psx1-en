@@ -3,6 +3,8 @@
 An English fan translation of *Kidou Keisatsu Patlabor - Game Edition* (機動警察パトレイバー ゲームエディション,
 Bandai Visual / Production I.G, 2000, SLPS-02239) for the Sony PlayStation, by **shadwolf-labs**.
 
+**Also known as:** Kidou Keisatsu Patlabor. **Platform:** PlayStation (PS1 / PSX).
+
 **Current version: 1.0** (21 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
