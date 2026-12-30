@@ -198,3 +198,12 @@ Visual / Production I.G (boot card and title).
   add a near-white copy 1-2 pixels right and below ("bold"), which ruins thin letters: not used for ours.
 - All English fits in the Japanese strings' own space; nothing had to move (the relocation code is there).
 - Seen: LOAD screen (Redux: no card; DuckStation: "has no save data"). Not yet seen: save flow, Yes/No, format.
+
+## GPU packet size (1.0.1, 2026-12-29)
+- A display-list packet may hold at most 16 words, the GPU's command buffer. While the GPU is busy (our black box) a real
+  console loses the words beyond it; PCSX-Redux and DuckStation forgive this. 1.0 packed up to 252 words (84 rectangles)
+  into one packet, so on an original PlayStation much of the text could be missing. EMIT now closes a packet after 15 words
+  (5 rectangles). That needs one more word per 5 rectangles; EMIT silently drops letters when the packet space is full, so
+  check the busiest text after any change.
+- Staff roll: 1,731 rectangles now need 22,160 bytes; the space was 21,964. TXT (one unpacked text) went from 512 to 256
+  bytes to make room (22,220).

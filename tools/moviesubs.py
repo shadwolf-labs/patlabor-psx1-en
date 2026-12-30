@@ -392,6 +392,7 @@ def block():
                 texts.append(t.encode('ascii'))
             lst.append((round(s * FPS), round(e * FPS), index[t]))
         lists[name] = sorted(lst)
+    assert max(len(t) for t in texts) < 255
     ptab, packed = voicesubs.pairs_pack(texts)
     font = subfont.blob(False)
     font8 = mcard.font8()
@@ -407,7 +408,7 @@ def block():
         lab['FONT8'] = a; a += len(font8)             # memory-card letters (tools/mcard.py)
         lab['ROLLITEMS'] = a; a += 16 * len(roll)
         lab['TEXTS'] = a; a += sum(len(p) for p in packed); a += -a % 4
-        lab['TXT'] = a; a += 512
+        lab['TXT'] = a; a += 256                      # one unpacked text (the longest is checked below)
         lab['DSTK'] = a; a += 128
         lab['LWID'] = a; a += 32
         lab['PKT'] = a; a = EXT_END - 0x40      # packet space: the rest

@@ -5,7 +5,7 @@ Bandai Visual / Production I.G, 2000, SLPS-02239) for the Sony PlayStation, by *
 
 **Also known as:** Kidou Keisatsu Patlabor. **Platform:** PlayStation (PS1 / PSX).
 
-**Current version: 1.0** (21 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.0.1** (29 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -43,7 +43,7 @@ The game is one data track. Apply the patch to the `.bin`, keep the `.cue` as it
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Mobile Police Patlabor - Game Edition (Japan).bin` (SLPS-02239) | `Mobile.Police.Patlabor.-.Game.Edition.Japan.English.1.0.xdelta` |
+| `Mobile Police Patlabor - Game Edition (Japan).bin` (SLPS-02239) | `Mobile.Police.Patlabor.-.Game.Edition.Japan.English.1.0.1.xdelta` |
 
 Apply the patch with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta patcher.
 Keep the patched file's name as `Mobile Police Patlabor - Game Edition (Japan).bin` (or edit the `.cue` to
@@ -59,7 +59,7 @@ After patching:
 
 | File | Size | CRC32 | MD5 | SHA-1 |
 |---|---|---|---|---|
-| `.bin` (English 1.0) | 545,548,752 | D04B4B53 | 25b0e114822951b3310a2573be41473d | 0699faecb6287f3b8739211a6d6d8d74792df2e5 |
+| `.bin` (English 1.0.1) | 545,548,752 | 8281ABA6 | aa219f8993d34d83f70817de035bb4e2 | 23628a3d8f9fb0da68df123525dd4d27a404ebd8 |
 
 The patched game is meant to run on a real PlayStation; it was tested in PCSX-Redux and DuckStation.
 
@@ -76,6 +76,13 @@ No game data is included in this repository. Put the Redump `.bin`/`.cue` in the
 disc files to `work/disc/` with `tools/disc.py`, then `python -X utf8 tools/insert.py NAME` writes `test_NAME/`,
 and `python -X utf8 tools/release.py VERSION` makes the patch. [`NOTES.md`](NOTES.md) describes the game's
 formats and the techniques used.
+
+## Version history
+
+- **1.0.1** (2026-12-29): fixes voice subtitles, opening-movie subtitles and English staff roll that could show only a black
+  box with missing text on an original PlayStation. Apply this patch to the original Japanese disc, not to a disc
+  already patched with 1.0.
+- **1.0** (2026-12-21): first release.
 
 ## Credits
 

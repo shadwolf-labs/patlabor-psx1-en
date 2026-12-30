@@ -228,3 +228,13 @@ Next: same jump method for later stages (other banners/cards, COMPLETE/SUBDUED/S
 - Deleted (user's go-ahead): test_mt4, test_t11s, test_t19, test_t20, captures/ (DuckStation settings backup moved
   to work/ds_settings_backup.ini), old voice_clips copies. work/ (extracted disc, audio, Whisper output) kept for
   rebuilding.
+
+## 2026-12-29 - 1.0.1: subtitles on an original PlayStation (user: good; released 2026-12-29)
+- Same fault as a player reported for Macross VF-X 1.0 (black bar, letters missing). Cause and fix: NOTES.md "GPU packet size".
+  Changed: tools/voicesubs.py, tools/moviesubs.py. On the disc: the 13 voice tables and the movie code (15 sectors); everything else is byte-identical to 1.0.
+- Checked: the old and new drawing code give the same rectangles for 609 voice texts and all 5,426 movie frames with text (opening, staff roll), and nothing is dropped.
+- Played in Beetle PSX changed to lose overflowing words as a console does (opening movie: 120 screens (mission voices and staff roll not played)): 1.0 lost 400,000
+  words and 24 screens differed; 1.0.1 lost none and every screen is identical to 1.0 in a normal emulator.
+- Not checked: a real console; PCSX-Redux with 1.0.1.
+- New: release_1.0.1/ (disc), release_1.0.1/Mobile.Police.Patlabor.-.Game.Edition.Japan.English.1.0.1.xdelta.
+- User tried release_1.0.1 in DuckStation: good.
