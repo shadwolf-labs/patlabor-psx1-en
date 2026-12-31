@@ -72,3 +72,6 @@ Decisions made while working unattended, each with how to reverse it. Decisions 
 - お客さん (soldier slang for enemy contacts) kept as "company" ("Company at ten o'clock!", "Hey, that's way too
   much company!"); ATMランチャー as "Anti-tank launcher". 237_067 (a grunt) left without a subtitle, like other shouts.
 - Reverse: edit or delete the rows in script/voices/229.tsv / 237.tsv and rebuild.
+
+## 2026-12-30 TAISYO card in the last stage (type-2 457)
+- Maker line written as "SHINOHARA ASUKA-MPL96" (was 篠原 + model). Reverse: remove 457 from MAKERS in tools/pics.py.

@@ -297,63 +297,71 @@ def title_credit(arc):
     return out, im
 
 
-RESULTS = range(96, 106)      # type-2 VRAM blocks: 16-bit 320x500 at (640, 0), strips 64 wide (0-255, 256-499)
-RESULT_ROWS = [((5, 200, 165, 234), 'C', 'ollateral Damage'), ((5, 240, 165, 274), 'R', 'epair Costs'),
-               ((5, 280, 165, 314), 'A', 'ccuracy')]
-BAR = {(144, 176, 160), (176, 176, 168), (48, 176, 136)}
+RESULTS = range(96, 106)      # type-2 VRAM blocks at (640, 0): ONE 8-bit 640x500 picture (each block 128 pixels wide)
+RESULTS_PAL = (106, 1)        # type-2 106 = two 256-colour palettes (VRAM y 509-510); the picture uses the second
+# label rows: (big initial, rest, x of the initial, first bar row). The initial stands on the grey bar (5 rows).
+RESULT_ROWS = [('C', 'ollateral Damage', 24, 235), ('R', 'epair Costs', 42, 275), ('A', 'ccuracy', 60, 315)]
+RESULT_LEFT, RESULT_RIGHT = 16, 284     # the amounts are right-aligned to x 608 and can reach left to x ~290
+RATING_RIGHT = 216                      # the game draws the grade letter at (224, 150)
 
 
 def results_screen(arc):
-    """Stage results screen (16-bit, semi-transparency bit on): English labels."""
+    """Overall rating screen after the last stage (script command 3e, scene 341): English labels.
+    (1.0 / 1.0.1 treated it as a 16-bit picture: the labels were unreadable specks in the game.)"""
     def rec(i):
         return struct.unpack_from('<6H', arc.data, 0xA74 + 12 * (i - 1))
     raw = {i: bytearray(arc.get(2, i, exact=True)) for i in RESULTS}
-    W, H = 320, 500
-    im = Image.new('RGB', (W, H), (255, 0, 255))
-    px = im.load()
-    where = {}
+    W, H = 640, 500
+    idx = [bytearray(W) for _ in range(H)]
     for i in RESULTS:
         x0, y0, w, h = rec(i)[2:]
         for y in range(h):
-            for x in range(w):
-                c = struct.unpack_from('<H', raw[i], (y * w + x) * 2)[0]
-                px[x0 - 640 + x, y0 + y] = rgb(c)
-                where[(x0 - 640 + x, y0 + y)] = (i, (y * w + x) * 2)
+            idx[y0 + y][(x0 - 640) * 2:(x0 - 640 + w) * 2] = raw[i][y * w * 2:(y + 1) * w * 2]
+    pal16 = struct.unpack_from('<256H', arc.get(2, RESULTS_PAL[0], exact=True), 512 * RESULTS_PAL[1])
+    pal = [rgb(v) for v in pal16]
+    im = Image.new('RGB', (W, H))
+    im.putdata([pal[c] for row in idx for c in row])
     before = im.copy()
-    bg = (240, 168, 120)
     d = ImageDraw.Draw(im)
-    # 総合評価 -> Overall Rating
-    d.rectangle((24, 144, 140, 174), fill=bg)
+    white, black, orange, grey = pal[190], (0, 0, 0), (200, 80, 32), (200, 200, 200)
+    # overall rating (red-orange, no shadow)
+    d.rectangle((56, 140, 212, 176), fill=white)
+    f = ImageFont.truetype(SERIF, 18)
+    d.text((RATING_RIGHT - 4 - d.textlength('Overall Rating', font=f), 149), 'Overall Rating', font=f, fill=(248, 72, 0))
+    big, small = ImageFont.truetype(SANS, 32), ImageFont.truetype(SANS, 17)
+    for ini, rest, x, bar in RESULT_ROWS:
+        d.rectangle((RESULT_LEFT, bar - 32, 250, bar + 5), fill=white)
+        for y in range(bar, bar + 5):          # the grey bar again, as it is right of the old label
+            d.line((x + 6, y, 250, y), fill=before.getpixel((300, y)))
+        base = bar + 1
+        d.text((x + 5, base + 3), ini, font=big, fill=grey, anchor='ls')
+        d.text((x, base), ini, font=big, fill=orange, anchor='ls')
+        rx = x + d.textlength(ini, font=big) + 4
+        assert rx + d.textlength(rest, font=small) <= RESULT_RIGHT
+        d.text((rx, bar - 3), rest, font=small, fill=black, anchor='ls')
+    # Metropolitan Police Department (white on black)
+    d.rectangle((500, 374, 625, 412), fill=black)
     f = ImageFont.truetype(SERIF, 14)
-    outlined(d, (28, 150), 'Overall Rating', f, (24, 224, 0), (24, 32, 8))
-    big = ImageFont.truetype(SERIF, 27)
-    small = ImageFont.truetype(SANS, 13)
-    for (x0, y0, x1, y1), ini, rest in RESULT_ROWS:
-        d.rectangle((x0, y0, x1, y1), fill=bg)
-        for y in range(y1 + 1, y1 + 5):            # the initials' shadows reach into the bar's top rows
-            for x in range(x0, 60):
-                if px[x, y] not in BAR:
-                    px[x, y] = bg
-        ix = x0 + 8 + 8 * RESULT_ROWS.index(((x0, y0, x1, y1), ini, rest))
-        d.text((ix + 2, y0 + 5), ini, font=big, fill=(176, 176, 168))
-        outlined(d, (ix, y0 + 3), ini, big, (40, 96, 8), (24, 32, 8))
-        w = d.textlength(ini, font=big)
-        outlined(d, (ix + w + 1, y0 + 14), rest, small, (248, 248, 248), (40, 120, 200))
-    # 警視庁 -> Metropolitan Police
-    d.rectangle((248, 376, 312, 410), fill=(248, 248, 248))
-    f = ImageFont.truetype(SANS, 9)
-    centred(d, 281, 380, 'Metropolitan', f, (40, 120, 200))
-    centred(d, 281, 392, 'Police Dept.', f, (40, 120, 200))
-    after = im.load()
-    bpx = before.load()
-    for y in range(H):
+    centred(d, 560, 376, 'Metropolitan', f, (248, 248, 248))
+    centred(d, 560, 392, 'Police Dept.', f, (248, 248, 248))
+    # back to palette numbers: nearest colour the picture already uses (never colour 0000 = transparent)
+    used = sorted(c for c in set(c for row in idx[:448] for c in row) if pal16[c])
+    after, old, cache = im.load(), before.load(), {}
+    for y in range(448):
         for x in range(W):
             c = after[x, y]
-            if c != bpx[x, y] and (x, y) in where:
-                i, o = where[(x, y)]
-                v = (c[0] >> 3) | (c[1] >> 3) << 5 | (c[2] >> 3) << 10 | 0x8000
-                struct.pack_into('<H', raw[i], o, v)
-    out = {(2, i): bytes(raw[i]) for i in RESULTS if raw[i] != arc.get(2, i, exact=True)}
+            if c != old[x, y]:
+                if c not in cache:
+                    cache[c] = min(used, key=lambda k: sum((pal[k][n] - c[n]) ** 2 for n in range(3)))
+                idx[y][x] = cache[c]
+    out = {}
+    for i in RESULTS:
+        x0, y0, w, h = rec(i)[2:]
+        for y in range(h):
+            raw[i][y * w * 2:(y + 1) * w * 2] = idx[y0 + y][(x0 - 640) * 2:(x0 - 640 + w) * 2]
+        if raw[i] != arc.get(2, i, exact=True):
+            out[(2, i)] = bytes(raw[i])
+    im.putdata([pal[c] for row in idx for c in row])       # the preview shows the stored picture
     return out, before, im
 
 
@@ -510,7 +518,8 @@ CARD_COPIES = {445: 328, 454: 428}             # short copies used by the last s
 # maker line at the top of the briefing cards ("篠原 AV-98T"): the other cards spell the maker in English in the
 # same slanted wide capitals ("SEUSA TYPE-M5"), so these get the full maker name the same way.
 MAKERS = {308: 'SHINOHARA AV-98T', 318: 'HISHII HL-96', 328: 'SHINOHARA ASV-99', 338: 'HISHII HL-98',
-          348: 'HISHII HL-96', 368: 'SHINOHARA ASV-99', 428: 'SHINOHARA AV-98'}
+          348: 'HISHII HL-96', 368: 'SHINOHARA ASV-99', 428: 'SHINOHARA AV-98',
+          457: 'SHINOHARA ASUKA-MPL96'}         # 457: a last-stage card with no full card of its own (TAISYO)
 MAKER_RIGHT = 246                              # the English header lines on the other cards end by x ~241
 
 
@@ -555,7 +564,7 @@ def makers(arc, sheets):
         for y in range(top, bot + 1):
             for x in range(x0, 256):
                 a[y][x] = 0
-        g = slanted_caps(text, width=MAKER_RIGHT - x0)
+        g = slanted_caps(text, width=(254 if i == 457 else MAKER_RIGHT) - x0)
         for y, row in enumerate(g):
             for x, v in enumerate(row):
                 if x0 + x < 256 and v > 60:
@@ -592,8 +601,8 @@ def preview(outdir):
     arc = datadat.Archive()
     title_credit(arc)[1].resize((640, 448), Image.NEAREST).save(os.path.join(outdir, 'title.png'))
     _, a, b = results_screen(arc)
-    s = Image.new('RGB', (644, 500)); s.paste(a, (0, 0)); s.paste(b, (324, 0))
-    s.resize((1288, 1000), Image.NEAREST).save(os.path.join(outdir, 'results.png'))
+    s = Image.new('RGB', (1284, 500)); s.paste(a, (0, 0)); s.paste(b, (644, 0))
+    s.save(os.path.join(outdir, 'results.png'))
     for (t, i), data in build().items():
         if t == 2:
             continue

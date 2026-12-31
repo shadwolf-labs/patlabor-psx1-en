@@ -238,3 +238,32 @@ Next: same jump method for later stages (other banners/cards, COMPLETE/SUBDUED/S
 - Not checked: a real console; PCSX-Redux with 1.0.1.
 - New: release_1.0.1/ (disc), release_1.0.1/Mobile.Police.Patlabor.-.Game.Edition.Japan.English.1.0.1.xdelta.
 - User tried release_1.0.1 in DuckStation: good.
+
+## 2026-12-30 Forum feedback: garbled text "when characters rank up", odd name spellings
+- FOUND + FIXED (released in 1.0.2): the overall rating screen at the end of the game had unreadable English labels in 1.0
+  and 1.0.1. Cause: pics.results_screen treated an 8-bit 640-wide picture as 16-bit 320-wide; it had only been checked
+  in a preview, never in the game. Redrawn (tools/pics.py), see NOTES.md.
+- Checked in PCSX-Redux on jump discs to scene 341: old picture = garbled (fault reproduced), new = clean; also with
+  forced amounts of 99,999,999, 100 % and grade A (no overlap). Later checks: below.
+- Not certain this is the poster's screen: ours showed broken English, not Japanese letters. No other rank or promotion
+  text found in the scripts, programs or type-1 pictures. Ask for a screenshot.
+- Assignment letter (656) now seen in the game: scene 319, fine.
+- Names: script, voice subtitles, plates and staff roll spell the main cast one way each. The Data Base pages have the
+  game's own English misspellings (HERCUIES21, TAISYO, ABRAHAM), left as they are. Ask the poster which names.
+- 1.0.2 RELEASED 2026-12-30 (user OK; files in release_1.0.2/, git-ignored): disc CRC32 2C770883, MD5
+  0bf1947fee40402a8fe59ee8b361edc3; patch 1.40 MB by smallpatch.py, rebuilds exactly (also with xdelta3.exe). Against 1.0.1
+  32 sectors differ: the rating picture (type-2 96-105) and card 457. No movie or voice data touched.
+- FOUND + FIXED: a third last-stage card copy, 457 (TAISYO), still had the maker in Japanese: now SHINOHARA ASUKA-MPL96.
+- Survey for more missed Japanese: all type-1 pictures, all 198 type-2 blocks (4- and 8-bit), scripts 395-421 (empty
+  mission scripts). Left on purpose: 3D scenery signs, 篠原重工 logo with English beside it.
+- Rating screen: all six grades (S, A-E) in Redux; grade S in DuckStation from power-on, then save prompt and SAVE screen, fine.
+- Stage 10 in Redux with the 1.0.2 content, through scene 340: scene, cards, subtitles, MISSION START, fight: fine. TAISYO card
+  seen by swapping it into the INGRAM slot (test disc); its own moment in the stage not seen.
+- Learned: jumping from 317 STRAIGHT into stage 10 (PAT_JUMP=927,3,848) crashes (reserved opcode at 0xB0). The original
+  Japanese game with the same jump crashes too, so not ours. Use 847,2,847. redux.py hangs after a crash: use a time limit.
+- Not checked: real console, a real playthrough to the ending, saving to a card after the rating screen.
+- Delta Patcher (the real program) on a copy of the original disc: result identical to the 1.0.2 disc. The UI script
+  (Cosmowarrior Zero/tools/deltapatcher_test.ps1) does not notice the "Patch successfully applied!" box here and waits on:
+  look at the window and compare the files directly.
+- All test discs deleted (user OK).
+- Next: if the poster answers (which screen, which names; screenshot), check that; otherwise nothing open.

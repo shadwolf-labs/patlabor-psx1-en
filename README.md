@@ -5,7 +5,7 @@ Bandai Visual / Production I.G, 2000, SLPS-02239) for the Sony PlayStation, by *
 
 **Also known as:** Kidou Keisatsu Patlabor. **Platform:** PlayStation (PS1 / PSX).
 
-**Current version: 1.0.1** (29 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.0.2** (30 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -43,7 +43,7 @@ The game is one data track. Apply the patch to the `.bin`, keep the `.cue` as it
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Mobile Police Patlabor - Game Edition (Japan).bin` (SLPS-02239) | `Mobile.Police.Patlabor.-.Game.Edition.Japan.English.1.0.1.xdelta` |
+| `Mobile Police Patlabor - Game Edition (Japan).bin` (SLPS-02239) | `Mobile.Police.Patlabor.-.Game.Edition.Japan.English.1.0.2.xdelta` |
 
 Apply the patch with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta patcher.
 Keep the patched file's name as `Mobile Police Patlabor - Game Edition (Japan).bin` (or edit the `.cue` to
@@ -59,7 +59,7 @@ After patching:
 
 | File | Size | CRC32 | MD5 | SHA-1 |
 |---|---|---|---|---|
-| `.bin` (English 1.0.1) | 545,548,752 | 8281ABA6 | aa219f8993d34d83f70817de035bb4e2 | 23628a3d8f9fb0da68df123525dd4d27a404ebd8 |
+| `.bin` (English 1.0.2) | 545,548,752 | 2C770883 | 0bf1947fee40402a8fe59ee8b361edc3 | b85cc6bd968042d0bc3a2ed8e438516cf7a5cee6 |
 
 The patched game is meant to run on a real PlayStation; it was tested in PCSX-Redux and DuckStation.
 
@@ -79,6 +79,9 @@ formats and the techniques used.
 
 ## Version history
 
+- **1.0.2** (2026-12-30): fixes the unreadable labels on the overall rating screen at the end of the game, and translates
+  the maker's name on a briefing card (TAISYO) in the last mission. Apply this patch to the original Japanese disc, not
+  to a disc already patched with an earlier version.
 - **1.0.1** (2026-12-29): fixes voice subtitles, opening-movie subtitles and English staff roll that could show only a black
   box with missing text on an original PlayStation. Apply this patch to the original Japanese disc, not to a disc
   already patched with 1.0.

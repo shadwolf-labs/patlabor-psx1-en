@@ -171,7 +171,15 @@ Visual / Production I.G (boot card and title).
   copyright strip (box bottom y 170).
 - Title screen: background = type-2 1-3 (8-bit 320x224 in 64-halfword strips at x 320/384/448), palette type-2 9
   row 2 (VRAM y 511). Credit line drawn at y 182 (tools/pics.py title_credit).
-- Results screen: type-2 96-105 = 16-bit 320x500 at (640,0), semi-transparency bit set; tools/pics.py.
+- Overall rating screen (end of game only: script command 3e, scene 341, after the staff roll and a newspaper; code
+  GRP_ADV 0x80075CC0 load, 0x80075F48 draw): type-2 96-105 = ONE 8-bit 640x500 picture at VRAM (640,0), palette =
+  second row of type-2 106. NOT 16-bit 320x500 as first noted (that made our 1.0 / 1.0.1 labels unreadable). The game
+  draws the grade at (224,150) and the amounts right-aligned to x 608. Record 0x8005A9DC: grade, damage hi/lo,
+  repair hi/lo (4 digits each), accuracy. The results after each stage are another screen (sheet 295).
+- Assignment letter 656 is shown in scene 319 (after MSG10), whole picture.
+- Last-stage card copies with a maker line: type-2 445, 454, 457 (TAISYO; palette 458). Scripts 395-421: empty mission scripts.
+- Test jump to stage 10: PAT_JUMP=847,2,847 (scene 340 first). 927,3,848 (direct) crashes, on the original game too.
+- Test jump to the ending: PAT_JUMP=848,2,848 (scene 341). Poke 0x800804AC (last frame of movie 4) = 90 cuts the roll.
 - Mission stamps 294 / rank 295: 4-bit sprite sheets (palettes type-2 292); need the stage code's sprite rects.
 - Memory-card messages: GRP_ADV 0x47C-0x9C9, drawn with the BIOS kanji font (Krom2RawAdd 0x80041A98); single
   bytes are converted to full-width by 0x80077680 (table), each letter 16 px. Not seen on screen yet.
